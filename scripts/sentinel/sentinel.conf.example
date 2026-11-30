@@ -1,0 +1,12 @@
+# Copy to sentinel.conf, chmod 600, and fill in your own values. Everything here is an example.
+PVE_URL="https://pve.example.lan:8006/api2/json"
+PVE_NODE="example-node"
+PVE_CA_FILE="$HOME/.config/proxmox/pve-root-ca.pem"   # copy of /etc/pve/pve-root-ca.pem; leave empty for a public CA
+PVE_TOKEN_FILE="$HOME/.config/proxmox/token-header"   # one line: Authorization: PVEAPIToken=user@pve!name=<secret>
+EXPECTED_RUNNING="901 902 903"                         # guest IDs that must be running
+HTTP_CHECKS=(
+  "photos=http://photos.example.lan:2283/api/server/ping"
+  "dashboard=http://dashboard.example.lan:3000"
+)
+DNS_SERVER="192.0.2.53"                                # documentation address (RFC 5737); use your DNS server
+EXPOSURE_CHECK=0                                       # 1 = daily Shodan InternetDB lookup (sends your IP to ipify and Shodan)
